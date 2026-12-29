@@ -215,8 +215,8 @@ ready to ship a change:
    Keep `requirements.txt` pins aligned with the environment that produced the artifact
    (recorded in `model/metadata.json -> environment`); scikit-learn pickles are version-sensitive.
 
-5. **Test locally**, bump the version in `tests/test_api.py` if needed, then commit and push
-   to `main`. Vercel auto-deploys the new model with no dashboard changes:
+5. **Test locally**, then commit and push to `main`. Vercel auto-deploys the new model with
+   no dashboard changes:
 
    ```bash
    python -m unittest discover -s tests -v

@@ -5,12 +5,16 @@ Run with:  python -m unittest discover -s tests -v
 
 from __future__ import annotations
 
+import json
 import unittest
+from pathlib import Path
 
 from fastapi.testclient import TestClient
 
 import rescueop.main as main_module
 from rescueop.db import PredictionStore
+
+METADATA = json.loads((Path(__file__).resolve().parent.parent / "model" / "metadata.json").read_text(encoding="utf-8"))
 
 VALID = {
     "station": "Mall Road Bridge",
@@ -40,14 +44,14 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(res.status_code, 200)
         body = res.json()
         self.assertTrue(body["model_loaded"])
-        self.assertEqual(body["model_version"], "rescueop-hgb-2026.12.29")
+        self.assertEqual(body["model_version"], METADATA["model_version"])
         self.assertFalse(body["supabase_configured"])
 
     def test_stations(self) -> None:
         res = self.client.get("/api/stations")
         self.assertEqual(res.status_code, 200)
         body = res.json()
-        self.assertEqual(body["count"], 16)
+        self.assertEqual(body["count"], len(METADATA["stations"]))
         mall = next(s for s in body["stations"] if s["station"] == "Mall Road Bridge")
         # Geographic coordinates (not the swapped raw CSV columns)
         self.assertAlmostEqual(mall["latitude"], 28.698, places=3)
