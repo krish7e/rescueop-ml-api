@@ -132,6 +132,25 @@ requirements.txt            Pinned runtime dependencies (Python 3.12)
 vercel.json                 Function config (includes model/**)
 ```
 
+## Driving the RiverDrift simulation
+
+The [RiverDrift page](https://riverdrift-3d-earth.vercel.app) calls this API from its
+**River Discharge ML → Drives Simulation** modal. A prediction is attached to the target
+pin (per-pin, so several pins can each keep their own ML drive) and changes how the
+terrain-locked particle simulation behaves for that pin:
+
+| Simulation input | Formula | Clamp |
+|---|---|---|
+| Drift speed | `predicted_discharge_m3s / area_m2` (continuity) | 0.15–8 m/s |
+| Flood-stage ceiling | `base_stage_m × (predicted_discharge_m3s / q50)^0.35` | 3–25 m |
+
+`q50` is the median training discharge read from `target_distribution.p50` in
+`GET /api/model/info` (7.81 m³/s for `rescueop-hgb-2026.12.29`), with 7.81 as the
+frontend fallback. On prediction the pin moves to the station coordinates, the flow
+direction is re-detected, and the simulation re-runs. Moving the **Flood Rise (base)**
+slider rescales the active ML flood ceilings; manually moving a pin, jumping to a preset,
+or pressing **Clear** removes the ML drive for that pin and restores the default hydraulics.
+
 ## Supabase connection
 
 Project: `https://neuwcnnfbwhqonmmybhk.supabase.co`
