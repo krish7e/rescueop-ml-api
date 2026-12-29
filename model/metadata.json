@@ -1,0 +1,212 @@
+{
+  "model_version": "rescueop-hgb-2026.12.29",
+  "model_name": "RiverDrift Discharge Regressor",
+  "trained_at": "2026-12-29T17:26:25.631284+00:00",
+  "algorithm": "HistGradientBoostingRegressor",
+  "target": "Total_discharge (m3/sec)",
+  "target_unit": "m3/sec",
+  "features": {
+    "categorical": [
+      "Station"
+    ],
+    "numeric": [
+      "Latitude",
+      "Longitude",
+      "River Water Level (m)",
+      "Area (m2)",
+      "Velocity (m/sec)",
+      "hour",
+      "month",
+      "dayofyear"
+    ]
+  },
+  "stations": [
+    {
+      "station": "Badusarai RD 14468 M",
+      "latitude": 28.526792,
+      "longitude": 76.986491,
+      "samples": 37290
+    },
+    {
+      "station": "Bawana Escape Drain (Budhpur) -RD 9900M_1",
+      "latitude": 28.716815,
+      "longitude": 77.219723,
+      "samples": 222411
+    },
+    {
+      "station": "Bharat Nagar Bridge",
+      "latitude": 28.709093,
+      "longitude": 77.220088,
+      "samples": 46755
+    },
+    {
+      "station": "Dhansa , RD - 0 M to 17905 M",
+      "latitude": 28.552611,
+      "longitude": 76.86543,
+      "samples": 225788
+    },
+    {
+      "station": "Drain No. 6 DJB (STP near Khampur)",
+      "latitude": 28.836822,
+      "longitude": 77.135578,
+      "samples": 63345
+    },
+    {
+      "station": "Ghazipur Drain Dharamshilla Bridge",
+      "latitude": 28.603839,
+      "longitude": 77.311246,
+      "samples": 230793
+    },
+    {
+      "station": "Jahangirpuri Drain",
+      "latitude": 28.709113,
+      "longitude": 77.218049,
+      "samples": 325083
+    },
+    {
+      "station": "Jhatikra RD, 11960 M",
+      "latitude": 28.517009,
+      "longitude": 76.971533,
+      "samples": 215737
+    },
+    {
+      "station": "Mall Road Bridge",
+      "latitude": 28.698,
+      "longitude": 77.209,
+      "samples": 13748
+    },
+    {
+      "station": "New Drain Outfalling Point at DJB Interceptor",
+      "latitude": 28.737667,
+      "longitude": 77.156194,
+      "samples": 293844
+    },
+    {
+      "station": "Punjabi Bagh Bridge",
+      "latitude": 28.708342,
+      "longitude": 77.220012,
+      "samples": 23531
+    },
+    {
+      "station": "Rifle Range Bridge",
+      "latitude": 28.706101,
+      "longitude": 77.21626,
+      "samples": 205780
+    },
+    {
+      "station": "Shahdara at Rithala (near ISBT)",
+      "latitude": 28.670458,
+      "longitude": 77.233646,
+      "samples": 36461
+    },
+    {
+      "station": "Timarpur bridge  RD, 57106 M, n.g. drain",
+      "latitude": 28.71,
+      "longitude": 77.227,
+      "samples": 19511
+    },
+    {
+      "station": "Trunk Drain No.1 ( RD-260M)",
+      "latitude": 28.636944,
+      "longitude": 77.310556,
+      "samples": 192357
+    },
+    {
+      "station": "Trunk Drain No.2 ( RD-240M)",
+      "latitude": 28.638889,
+      "longitude": 77.313889,
+      "samples": 37980
+    }
+  ],
+  "metrics": {
+    "mae": 0.4393,
+    "rmse": 0.7688,
+    "r2": 0.9936,
+    "train_rows": 1752331,
+    "test_rows": 438083,
+    "split": "chronological 80/20"
+  },
+  "training": {
+    "rows_raw": 2198237,
+    "rows_after_outlier_filter": 2190414,
+    "dropped_constant_categorical": [
+      "Agency",
+      "State",
+      "District",
+      "Tehsil",
+      "Block",
+      "Village",
+      "River",
+      "Basin",
+      "Tributary",
+      "Subtributary",
+      "SubSubtributary",
+      "Local River"
+    ],
+    "water_level_median_impute_m": 1.178,
+    "rows_used": 2190414,
+    "outlier_quantile": 0.999,
+    "hgb_params": {
+      "max_iter": 200,
+      "learning_rate": 0.05,
+      "max_depth": 10,
+      "random_state": 42
+    },
+    "random_state": 42,
+    "dataset_file": "river_velocity_discharge_tele_hr_delhi_sw_gw_dl_2021_2025.csv",
+    "dataset_sha256": "2b814b15019593c90341d21d4cce2a39a2550e8c37c4a97b69d044467a64995b",
+    "onehot_categories": [
+      "Badusarai RD 14468 M",
+      "Bawana Escape Drain (Budhpur) -RD 9900M_1",
+      "Bharat Nagar Bridge",
+      "Dhansa , RD - 0 M to 17905 M",
+      "Drain No. 6 DJB (STP near Khampur)",
+      "Ghazipur Drain Dharamshilla Bridge",
+      "Jahangirpuri Drain",
+      "Jhatikra RD, 11960 M",
+      "Mall Road Bridge",
+      "New Drain Outfalling Point at DJB Interceptor",
+      "Punjabi Bagh Bridge",
+      "Rifle Range Bridge",
+      "Shahdara at Rithala (near ISBT)",
+      "Timarpur bridge  RD, 57106 M, n.g. drain",
+      "Trunk Drain No.1 ( RD-260M)",
+      "Trunk Drain No.2 ( RD-240M)"
+    ]
+  },
+  "target_distribution": {
+    "min": 0.0,
+    "p50": 7.81,
+    "p95": 59.32,
+    "p99": 81.78,
+    "max": 102.54,
+    "mean": 14.643156385048671,
+    "std": 18.230954772367216
+  },
+  "environment": {
+    "python": "3.12.14",
+    "scikit-learn": "1.6.1",
+    "pandas": "2.2.3",
+    "numpy": "2.1.3",
+    "joblib": "1.4.2"
+  },
+  "artifact": {
+    "file": "flow_model.pkl",
+    "size_bytes": 323434,
+    "format": "rescueop-sklearn-v1",
+    "row_features": [
+      "Station",
+      "Latitude",
+      "Longitude",
+      "River Water Level (m)",
+      "Area (m2)",
+      "Velocity (m/sec)",
+      "hour",
+      "month",
+      "dayofyear"
+    ],
+    "parity_max_abs_diff": 0.0
+  },
+  "source_notebook": "notebooks/RescueOP.ipynb",
+  "coordinate_note": "Source CSV columns 'Latitude' and 'Longitude' are swapped (raw 'Latitude' ~ 77.2E, raw 'Longitude' ~ 28.6N). The model uses raw columns as-is; the station catalogue and API expose true geographic latitude/longitude and swap back at inference."
+}

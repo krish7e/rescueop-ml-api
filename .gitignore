@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Local env / secrets
+.env
+.env.*
+!.env.example
+
+# Data (large; re-download from the National Water Data Portal — see README)
+data/
+*.csv
+
+# Vercel / OS
+.vercel/
+.DS_Store
+Thumbs.db
